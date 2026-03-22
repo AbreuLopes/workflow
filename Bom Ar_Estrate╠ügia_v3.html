@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bom Ar - Estratégia Always-On Q2 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bomar-dark: #1a4d3f;
+            --bomar-green: #2d6a5a;
+            --bomar-light: #7cb342;
+            --bomar-lime: #a8d96e;
+            --bomar-beige: #f5f1e8;
+            --text-dark: #2c3e50;
+            --coral: #ff6b6b;
+            --yellow: #f9ca24;
+            --purple: #9b59b6;
+            --blue: #3498db;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bomar-beige);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Montserrat', sans-serif; }
+
+        .container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+
+        .slide {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 4rem;
+            position: relative;
+        }
+
+        .slide-num {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            font-size: 0.85rem;
+            color: rgba(0,0,0,0.25);
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .fonte {
+            position: absolute;
+            bottom: 5.5rem;
+            left: 2.5rem;
+            right: 2.5rem;
+            font-size: 0.7rem;
+            color: rgba(0,0,0,0.4);
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        .fonte a {
+            color: rgba(0,0,0,0.5);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(0,0,0,0.3);
+        }
+
+        .fonte a:hover {
+            color: var(--bomar-green);
+        }
+
+        .logo-bomar {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle, var(--bomar-light), var(--bomar-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.8rem;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .logo-vestacy {
+            position: absolute;
+            bottom: 2rem;
+            left: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 0.8rem;
+            color: rgba(0,0,0,0.35);
+            letter-spacing: 3px;
+        }
+
+        .cover {
+            background: linear-gradient(135deg, var(--bomar-dark) 0%, var(--bomar-green) 50%, var(--bomar-light) 100%);
+            color: white;
+        }
+
+        .cover h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            line-height: 1.15;
+            font-weight: 900;
+        }
+
+        .cover h2 {
+            font-size: 1.9rem;
+            font-weight: 300;
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--bomar-lime);
+        }
+
+        .impact {
+            background: var(--bomar-dark);
+            color: white;
+        }
+
+        .impact h2 {
+            font-size: 3.8rem;
+            line-height: 1.25;
+            max-width: 1100px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .impact .hl {
+            color: var(--bomar-lime);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1300px;
+            width: 100%;
+            margin-top: 2.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--bomar-light);
+        }
+
+        .stat-num {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--bomar-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .split-left {
+            background: #1a3a4d;
+            color: white;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-right {
+            background: linear-gradient(135deg, var(--bomar-green), var(--bomar-light));
+            color: white;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-header {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            opacity: 0.6;
+            font-weight: 700;
+        }
+
+        .split-content {
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .split-content p {
+            margin-bottom: 1.3rem;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            max-width: 1400px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .research-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--bomar-light);
+        }
+
+        .research-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--bomar-green);
+            margin-bottom: 1rem;
+        }
+
+        .research-finding {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .research-finding strong {
+            color: var(--bomar-dark);
+        }
+
+        .system-diagram {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            height: 500px;
+            margin: 2.5rem 0;
+        }
+
+        .system-circle {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .circle-1 {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--bomar-light), var(--bomar-lime));
+            color: white;
+        }
+
+        .circle-2 {
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, var(--bomar-green), var(--bomar-light));
+            color: white;
+        }
+
+        .circle-3 {
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--bomar-dark), var(--bomar-green));
+            color: white;
+        }
+
+        .system-arrow {
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--bomar-lime);
+            opacity: 0.4;
+        }
+
+        .arrow-1 { top: 160px; left: 280px; }
+        .arrow-2 { bottom: 160px; left: 280px; }
+        .arrow-3 { bottom: 120px; right: 320px; transform: rotate(90deg); }
+
+        .flywheel-container {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 2rem;
+        }
+
+        .flywheel-header {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .flywheel-header h3 {
+            font-size: 2.2rem;
+            color: var(--bomar-dark);
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .flywheel-subtitle {
+            font-size: 1.05rem;
+            color: #666;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .flywheel-comparison {
+            display: grid;
+            grid-template-columns: 2.2fr 0.6fr 2.2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .model-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+        }
+
+        .model-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bomar-dark);
+            margin-bottom: 1.8rem;
+            text-align: center;
+        }
+
+        .linear-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .model-footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            padding-top: 1rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .arrow-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .arrow-large {
+            font-size: 3rem;
+            color: var(--bomar-light);
+        }
+
+        .arrow-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--bomar-green);
+            text-align: center;
+        }
+
+        .flywheel-cycle {
+            position: relative;
+            width: 100%;
+            height: 380px;
+        }
+
+        .cycle-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .cycle-step {
+            position: absolute;
+            background: var(--bomar-green);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            line-height: 1.3;
+        }
+
+        .step-1 { top: 0; left: 50%; transform: translateX(-50%); background: var(--bomar-light); }
+        .step-2 { top: 80px; right: 60px; }
+        .step-3 { top: 180px; right: 20px; }
+        .step-4 { bottom: 80px; right: 60px; }
+        .step-5 { bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        .cycle-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 2rem;
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            font-weight: 700;
+            color: var(--bomar-dark);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border: 3px solid var(--bomar-lime);
+        }
+
+        .flywheel-footer {
+            background: var(--bomar-dark);
+            color: white;
+            padding: 1.8rem 3rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin: 1.5rem 0;
+        }
+
+        thead {
+            background: var(--bomar-dark);
+            color: white;
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(124, 179, 66, 0.04);
+        }
+
+        tbody tr:hover {
+            background: rgba(124, 179, 66, 0.08);
+        }
+
+        .signal-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid;
+        }
+
+        .signal-card.s1 { border-top-color: #e74c3c; }
+        .signal-card.s2 { border-top-color: #3498db; }
+        .signal-card.s3 { border-top-color: #9b59b6; }
+        .signal-card.s4 { border-top-color: #f39c12; }
+        .signal-card.s5 { border-top-color: #1abc9c; }
+
+        .signal-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .signal-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--bomar-dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .signal-meta {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .signal-conv {
+            background: var(--bomar-lime);
+            color: var(--bomar-dark);
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: var(--bomar-dark);
+            color: white;
+            padding: 2rem;
+            border-radius: 14px;
+            margin: 2rem 0;
+            max-width: 1400px;
+        }
+
+        .info-box-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bomar-lime);
+            margin-bottom: 1rem;
+        }
+
+        .info-box-content {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .influencer-card {
+            background: white;
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            max-width: 1200px;
+            width: 100%;
+            margin: 2rem 0;
+        }
+
+        .influencer-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(0,0,0,0.06);
+        }
+
+        .influencer-info h4 {
+            font-size: 1.8rem;
+            color: var(--bomar-dark);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .influencer-reach {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .reach-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+        }
+
+        .reach-number {
+            font-weight: 700;
+            color: var(--bomar-green);
+            font-size: 1.05rem;
+        }
+
+        .influencer-stats {
+            background: var(--bomar-beige);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .total-reach {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--bomar-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .reach-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .influencer-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .detail-section h5 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--bomar-green);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .detail-section p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .fit-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: var(--bomar-lime);
+            color: var(--bomar-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1300px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .timeline-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .timeline-box:nth-child(1)::before { background: linear-gradient(90deg, #a8d96e, #7cb342); }
+        .timeline-box:nth-child(2)::before { background: linear-gradient(90deg, #7cb342, #2d6a5a); }
+        .timeline-box:nth-child(3)::before { background: linear-gradient(90deg, #2d6a5a, #1a4d3f); }
+
+        .timeline-month {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--bomar-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .timeline-items {
+            list-style: none;
+        }
+
+        .timeline-items li {
+            padding: 0.6rem 0;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #555;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .timeline-items li:last-child {
+            border-bottom: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1300px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .result-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bomar-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .result-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--bomar-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .result-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .result-impact {
+            background: var(--bomar-lime);
+            color: var(--bomar-dark);
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bomar-light), var(--bomar-lime));
+            z-index: 9999;
+            transition: width 0.3s;
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(124, 179, 66, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot:hover {
+            background: rgba(124, 179, 66, 0.6);
+            transform: scale(1.3);
+        }
+
+        .dot.active {
+            background: var(--bomar-light);
+            width: 14px;
+            height: 14px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 1400px;
+            width: 100%;
+            margin: 1.5rem 0;
+        }
+
+        .content-box h3 {
+            font-size: 1.8rem;
+            color: var(--bomar-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .content-box h4 {
+            font-size: 1.2rem;
+            color: var(--bomar-green);
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 700;
+        }
+
+        .content-box p, .content-box li {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .content-box ul {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .content-box ul li::before {
+            content: "•";
+            color: var(--bomar-light);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .calendar-date {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--bomar-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .date-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .date-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bomar-dark);
+        }
+
+        .date-stars {
+            font-size: 0.9rem;
+        }
+
+        .date-details {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .date-details strong {
+            color: var(--bomar-green);
+        }
+
+        .month-section {
+            background: var(--bomar-beige);
+            padding: 2rem;
+            border-radius: 14px;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--bomar-dark);
+            margin-bottom: 1.2rem;
+            border-bottom: 3px solid var(--bomar-light);
+            padding-bottom: 0.8rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            width: 100%;
+            margin-top: 2.5rem;
+        }
+
+        .metric-box {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .metric-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--bomar-green);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--bomar-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-desc {
+            font-size: 0.75rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .pilar-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .pilar-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(0,0,0,0.06);
+        }
+
+        .pilar-percent {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--bomar-green);
+            line-height: 1;
+        }
+
+        .pilar-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--bomar-dark);
+        }
+
+        .pilar-subtitle {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        @media (max-width: 1400px) {
+            .slide { padding: 2rem; }
+            .cover h1 { font-size: 3.2rem; }
+            .impact h2 { font-size: 2.8rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .research-grid { grid-template-columns: 1fr; }
+            .flywheel-comparison { grid-template-columns: 1fr; }
+            .split { grid-template-columns: 1fr; }
+            .timeline-grid { grid-template-columns: 1fr; }
+            .results-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    <div class="nav-dots" id="navDots"></div>
+
+    <div class="container" id="container">
+        
+        <!-- SLIDE 1: CAPA -->
+        <div class="slide cover">
+            <h1>BOM AR<br>ESTRATÉGIA ALWAYS-ON<br>Q2 2026</h1>
+            <h2>Sistema Responsivo a Sinais de Demanda</h2>
+            <div class="logo-bomar">BOM<br>AR</div>
+            <div class="logo-vestacy" style="color: rgba(255,255,255,0.5);">VESTACY</div>
+        </div>
+
+        <!-- SLIDE 2: CONTEXTO + STATS -->
+        <div class="slide impact">
+            <h2>Share mínimo histórico: <span class="hl">25,4%</span><br>
+            Perda de <span class="hl">355 pontos-base</span><br>
+            versus ano anterior</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num">-355bps</div>
+                    <div class="stat-label">Perda Bom Ar<br>2025 vs 2024</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">+419bps</div>
+                    <div class="stat-label">Ganho Coala<br>Viralização TikTok</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">0</div>
+                    <div class="stat-label">Campanhas globais<br>Q2 2026</div>
+                </div>
+                <div class="stat-box" style="border-top-color: var(--coral);">
+                    <div class="stat-num">+12bps</div>
+                    <div class="stat-label">Meta Q2<br>versus Q1</div>
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Nielsen Brasil - Market Share Home Care 2025-2026 (dados internos cliente Bom Ar) | Briefing Bom Ar Q2 2026</div>
+            
+            <div class="logo-vestacy" style="color: rgba(255,255,255,0.5);">VESTACY</div>
+            <div class="slide-num" style="color: rgba(255,255,255,0.3);">02</div>
+        </div>
+
+        <!-- SLIDE 3: SPLIT CONTEXTO/DESAFIO -->
+        <div class="slide" style="padding: 0;">
+            <div class="split">
+                <div class="split-left">
+                    <div class="split-header">CONTEXTO</div>
+                    <div class="split-content">
+                        <p><strong style="font-size: 1.2rem;">Share mínimo histórico: 25,4%</strong></p>
+                        <p>Perda de 355 pontos-base versus ano anterior.</p>
+                        <p>Coala emergiu com viralização TikTok orgânica: +419 pontos-base em 12 meses.</p>
+                        <p>Q2 2026 sem campanha global. Apenas lançamentos de produto.</p>
+                    </div>
+                </div>
+                <div class="split-right">
+                    <div class="split-header">DESAFIO</div>
+                    <div class="split-content">
+                        <p><strong style="font-size: 1.2rem;">Reverter a perda de share sem campanha global.</strong></p>
+                        <p>Transformar três lançamentos de produto em presença digital consistente.</p>
+                        <p>Viralizar as novas fragrâncias antes que a Glade ou outros líderes reajam.</p>
+                        <p style="background: rgba(0,0,0,0.2); padding: 1.2rem; border-radius: 10px; margin-top: 1.5rem;">
+                            <strong style="color: var(--bomar-lime); font-size: 1.3rem;">Meta: +12 pontos-base Q2 versus Q1</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="fonte" style="color: rgba(0,0,0,0.4);">Fonte: Briefing Bom Ar Q2 2026 - Social Media (documento interno cliente)</div>
+            <div class="slide-num" style="color: rgba(0,0,0,0.2);">03</div>
+        </div>
+
+        <!-- SLIDE 4: MUDANÇA COMPORTAMENTO -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                A Mudança de Comportamento
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num">87%</div>
+                    <div class="stat-label">Gen Z descobre produtos via<br>busca ativa em redes sociais</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">64%</div>
+                    <div class="stat-label">Decisões acontecem<br>no PDV</div>
+                </div>
+                <div class="stat-box" style="border-top-color: var(--coral);">
+                    <div class="stat-num">+235%</div>
+                    <div class="stat-label">Vendas TikTok Shop<br>Coala (12 meses)</div>
+                </div>
+                <div class="stat-box" style="border-top-color: var(--coral);">
+                    <div class="stat-num">+419bps</div>
+                    <div class="stat-label">Share Coala<br>Viralização orgânica</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">Implicação</div>
+                <div class="info-box-content">
+                    Quem aparece primeiro com resposta útil captura a conversão. O modelo de campanha tradicional (empurra mensagem) não funciona mais. Always-On responsivo (responde à demanda) funciona.
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Pesquisa de Comportamento do Consumidor - Bom Ar (março 2026) | Briefing Bom Ar (dados internos) | Análise Competitiva Digital - Coala (fevereiro 2026)</div>
+            
+            <div class="slide-num">04</div>
+        </div>
+
+        <!-- SLIDE 5: BASE DE PESQUISA -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 1.5rem; text-align: center; font-weight: 800;">
+                O Que Nos Trouxe Até Aqui
+            </h2>
+            <p style="text-align: center; font-size: 1.05rem; color: #666; margin-bottom: 2.5rem; max-width: 900px;">
+                Base de pesquisa fevereiro-março 2026
+            </p>
+            
+            <div class="research-grid">
+                <div class="research-box">
+                    <div class="research-title">Pesquisa Comportamento Consumidor</div>
+                    <div class="research-finding">
+                        <strong>87% Gen Z</strong> inicia jornada em redes sociais (não Google, não TV).
+                        <br><br>
+                        Jornada mudou de linear (TV→PDV) para circular (TikTok→Shop→UGC→viral).
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <div class="research-title">Análise Competitiva Digital</div>
+                    <div class="research-finding">
+                        Coala: <strong>200+ UGC/mês</strong> vs Bom Ar 10/mês
+                        <br><br>
+                        "Chá Branco" = código cultural (<strong>150k+ posts</strong>)
+                        <br><br>
+                        TikTok Shop: <strong>+235% vendas</strong> em 12m
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <div class="research-title">Tendências Digitais</div>
+                    <div class="research-finding">
+                        "Cheiro de rica/hotel/spa" = aspiração crescente
+                        <br><br>
+                        Busca ativa com alto volume constante
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <div class="research-title">Mapeamento Influenciadores</div>
+                    <div class="research-finding">
+                        Nano (5-20k): <strong>Engagement 5-8%</strong>
+                        <br><br>
+                        Mega: Engagement 1-3%
+                        <br><br>
+                        <strong>ROI nano 3-5x superior</strong>
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <div class="research-title">Análise Cultural Brasileira</div>
+                    <div class="research-finding">
+                        <strong>60%</strong> compram para impressionar visitas > 40% conforto próprio
+                        <br><br>
+                        Hospitalidade = driver cultural
+                        <br><br>
+                        <strong>76%</strong> querem trocar fragrâncias periodicamente
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <div class="research-title">Briefing de Marca Bom Ar</div>
+                    <div class="research-finding">
+                        Fornecedores = <strong>perfumaria fina nacional</strong> (story não contada)
+                        <br><br>
+                        Difusor: <strong>0,5% penetração</strong>
+                        <br><br>
+                        Desafio: "Evocar fragrância sem cheirar no digital"
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">Síntese</div>
+                <div class="info-box-content">
+                    O problema de Bom Ar não é awareness (todo mundo conhece) nem qualidade de produto (objetivamente superior). O problema é relevância cultural digital: estar ausente de onde a decisão acontece (TikTok search, YouTube reviews, Instagram discovery) e não contar a história real que justifica o premium (perfumaria fina acessível).
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Pesquisa Proprietária de Comportamento do Consumidor (março 2026) | Análise Competitiva Digital - Pesquisas 1-4 (fevereiro 2026) | Google Trends Brasil <a href="https://trends.google.com.br/trends" target="_blank">https://trends.google.com.br/trends</a> | TikTok Creative Center <a href="https://ads.tiktok.com/business/creativecenter" target="_blank">https://ads.tiktok.com/business/creativecenter</a> | Database Influenciadores (Pesquisa 3) | Pesquisa Cultural Brasileira (Documento 11) - SciELO | Briefing de Marca Bom Ar (reunião março 2026)</div>
+            
+            <div class="slide-num">05</div>
+        </div>
+
+        <!-- SLIDE 6: POSICIONAMENTO ESPECIALISTA -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <div class="content-box">
+                <h3>Posicionamento Q2: Especialistas em Fragrâncias</h3>
+                
+                <p>O briefing deixou claro que uma das expectativas centrais é construir o posicionamento de Bom Ar como especialista em fragrâncias, não apenas fabricante de aromatizadores.</p>
+                
+                <h4>Por que isso importa:</h4>
+                <p>A commodity na categoria é "cheiro bom". Todas as marcas entregam isso no nível básico. O diferencial competitivo sustentável está em SER A VOZ que ensina sobre fragrâncias: como escolher, como usar, como combinar, por que algumas funcionam melhor que outras.</p>
+                
+                <p>O briefing de marca revelou que Bom Ar trabalha com os mesmos fornecedores que atendem grandes marcas de perfumaria fina nacional. Perfumistas com 10 a 20 anos de experiência desenvolvem as composições. Isso não é claim de marketing, é facto técnico do produto que nunca foi comunicado.</p>
+                
+                <p>Coala não pode competir nesse território. Não tem expertise real para validar. Glade poderia mas não está a fazer. O território está aberto.</p>
+                
+                <h4>Como o sistema Always-On constrói esse posicionamento:</h4>
+                <p>O Listening Engine detecta todas as dúvidas sobre fragrâncias que os consumidores têm. O Content Flywheel produz respostas educativas de alta densidade através de influenciador especialista em fragrâncias que tem credibilidade para ensinar. Os Pilares Estratégicos distribuem essas respostas de forma que 60% do conteúdo seja CORE (educação sobre fragrâncias como especialista).</p>
+                
+                <p>O acúmulo de 3 meses respondendo às principais buscas sobre fragrâncias + série educativa com especialista + story de perfumaria fina = posicionamento consolidado.</p>
+            </div>
+
+            <div class="content-box" style="background: var(--bomar-dark); color: white;">
+                <h4 style="color: var(--bomar-lime);">KPIs de Evolução (Especialista):</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; font-size: 0.9rem; line-height: 1.6;">
+                    <div>
+                        <strong style="color: var(--bomar-lime);">Sentiment Analysis:</strong><br>
+                        Menções "Bom Ar + expertise"<br>
+                        Atual: ~15% | Meta Q2: 40%
+                    </div>
+                    <div>
+                        <strong style="color: var(--bomar-lime);">Share of Voice Educação:</strong><br>
+                        % respostas em buscas educativas<br>
+                        Atual: ~10% | Meta Q2: 35-40%
+                    </div>
+                    <div>
+                        <strong style="color: var(--bomar-lime);">Authority Score:</strong><br>
+                        Algoritmo classifica como "authoritative"<br>
+                        Atual: Não | Meta Q2: Sim
+                    </div>
+                    <div>
+                        <strong style="color: var(--bomar-lime);">Recomendação Espontânea:</strong><br>
+                        Menções em fóruns/grupos<br>
+                        Meta: 50+ menções Q2
+                    </div>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Briefing de Marca Bom Ar (março 2026) | Feedback Cliente V1 - Expectativa "Construir posicionamento especialista" | Metodologia Sentiment Analysis - Ferramentas listening qualitativo</div>
+            
+            <div class="slide-num">06</div>
+        </div>
+
+        <!-- SLIDE 7: MOVIMENTO LANÇAMENTO -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Movimento de Lançamento Q2
+            </h2>
+
+            <div class="content-box">
+                <p style="font-size: 1.05rem; margin-bottom: 2rem;">Três lançamentos no trimestre. Cada um tem papel específico no movimento e responde a sinais de demanda já detectados.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+                    <div style="background: linear-gradient(135deg, var(--bomar-green), var(--bomar-light)); color: white; padding: 2rem; border-radius: 14px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌿</div>
+                        <h4 style="color: white; margin-bottom: 1rem;">Floresta Tropical</h4>
+                        <div style="font-size: 0.85rem; line-height: 1.6; opacity: 0.95;">
+                            <strong>PROTAGONISTA Q2</strong><br><br>
+                            Fragrância exclusiva Brasil.<br>
+                            Essências Amazônia.<br><br>
+                            Abril: Lançamento<br>
+                            Maio: Uso prático<br>
+                            Junho: Explosão Copa
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #d4a5a5, #c98686); color: white; padding: 2rem; border-radius: 14px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌹</div>
+                        <h4 style="color: white; margin-bottom: 1rem;">Jardim de Rosas</h4>
+                        <div style="font-size: 0.85rem; line-height: 1.6; opacity: 0.95;">
+                            <strong>SUPORTE ELEGANTE</strong><br><br>
+                            Perfumaria fina acessível.<br>
+                            Elegância boutique francesa.<br><br>
+                            Expansão nacional<br>
+                            Dia das Mães (sala)
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #8e7cc3, #6c5b98); color: white; padding: 2rem; border-radius: 14px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔬</div>
+                        <h4 style="color: white; margin-bottom: 1rem;">Tripack Lavanda</h4>
+                        <div style="font-size: 0.85rem; line-height: 1.6; opacity: 0.95;">
+                            <strong>CIÊNCIA APLICADA</strong><br><br>
+                            Solução acomodação olfativa.<br>
+                            3 fragrâncias rotação.<br><br>
+                            Lançamento maio<br>
+                            Educação + volume C&C
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 1.5rem;">
+                <h4>Conexão Sistema × Lançamentos:</h4>
+                <p>Os três lançamentos NÃO são "campanhas separadas". São RESPOSTAS a sinais de demanda já detectados:</p>
+                <ul style="margin-top: 1rem;">
+                    <li>FT responde aspiração premium brasileiro</li>
+                    <li>JR responde aspiração premium internacional</li>
+                    <li>Tripack responde problema de uso (acomodação)</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Isso é movimento, não campanha pontual.</strong></p>
+            </div>
+
+            <div class="fonte">Fontes: Briefing Bom Ar Q2 2026 (lançamentos previstos) | Feedback Cliente V1 - Expectativa "Movimento de lançamento" | Transcrição TP interno (março 2026) - "Floresta Tropical é a aposta"</div>
+            
+            <div class="slide-num">07</div>
+        </div>
+
+        <!-- SLIDE 8: POR QUE 3 CAMADAS -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.8rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800; max-width: 1000px;">
+                Sistema Always-On: Por Que 3 Camadas
+            </h2>
+            
+            <p style="text-align: center; font-size: 1.08rem; color: #666; margin-bottom: 3rem; max-width: 950px; line-height: 1.7;">
+                Always-On tradicional falha porque tenta fazer tudo ao mesmo tempo. Vira lista de tarefas que ninguém executa bem. Reduzimos para três camadas porque são as únicas três coisas que realmente movem o ponteiro.
+            </p>
+
+            <div class="system-diagram">
+                <div class="system-circle circle-1">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👂</div>
+                    <strong style="font-size: 1.1rem;">CAMADA 1<br>ESCUTA</strong>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; font-weight: 400; opacity: 0.9;">
+                        O que a audiência<br>busca HOJE
+                    </div>
+                </div>
+                
+                <div class="system-circle circle-2">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚙️</div>
+                    <strong style="font-size: 1.1rem;">CAMADA 2<br>PRODUÇÃO</strong>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; font-weight: 400; opacity: 0.9;">
+                        Volume + velocidade<br>via Flywheel
+                    </div>
+                </div>
+                
+                <div class="system-circle circle-3">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📡</div>
+                    <strong style="font-size: 1.1rem;">CAMADA 3<br>DISTRIBUIÇÃO</strong>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; font-weight: 400; opacity: 0.9;">
+                        Cada post por<br>pilar estratégico
+                    </div>
+                </div>
+
+                <div class="system-arrow arrow-1">→</div>
+                <div class="system-arrow arrow-2">→</div>
+                <div class="system-arrow arrow-3">↑</div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 14px; max-width: 1000px; margin-top: 3rem; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                <h4 style="color: var(--bomar-green); margin-bottom: 1.2rem; font-size: 1.1rem;">As três camadas resolvem:</h4>
+                <ul style="list-style: none; font-size: 0.95rem; line-height: 2;">
+                    <li><strong style="color: var(--bomar-dark);">Problema 1:</strong> Bom Ar não escuta o que Gen Z busca → Camada 1 resolve</li>
+                    <li><strong style="color: var(--bomar-dark);">Problema 2:</strong> Bom Ar produz em baixo volume → Camada 2 resolve</li>
+                    <li><strong style="color: var(--bomar-dark);">Problema 3:</strong> Bom Ar distribui sem função clara → Camada 3 resolve</li>
+                </ul>
+            </div>
+            
+            <div class="slide-num">08</div>
+        </div>
+
+        <!-- SLIDE 9: CAMADA 1 LISTENING -->
+        <div class="slide" style="background: white;">
+            <div style="max-width: 1400px; width: 100%;">
+                <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2.5rem; font-weight: 800;">
+                    Camada 1: Listening Engine
+                </h2>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem;">
+                    <div>
+                        <h4 style="color: var(--bomar-green); margin-bottom: 1rem; font-size: 1.1rem;">Função</h4>
+                        <p style="font-size: 1rem; line-height: 1.7; color: #555;">
+                            Detectar sinais de demanda em tempo real.
+                        </p>
+                        
+                        <h4 style="color: var(--bomar-green); margin-bottom: 1rem; margin-top: 2rem; font-size: 1.1rem;">Método</h4>
+                        <p style="font-size: 1rem; line-height: 1.7; color: #555;">
+                            Monitoramento qualitativo manual.<br>
+                            Segunda-feira, 2 horas.<br>
+                            Redator + Social Media.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--bomar-green); margin-bottom: 1rem; font-size: 1.1rem;">Fontes</h4>
+                        <ul style="list-style: none; font-size: 0.92rem; line-height: 2; color: #555;">
+                            <li>• TikTok search + trending topics</li>
+                            <li>• Comentários Coala/Glade</li>
+                            <li>• Google autocomplete</li>
+                            <li>• YouTube comments</li>
+                            <li>• Boxes Stories Bom Ar</li>
+                            <li>• DMs recorrentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: var(--bomar-beige); padding: 2rem; border-radius: 14px;">
+                    <h4 style="color: var(--bomar-dark); margin-bottom: 1.2rem; font-size: 1.1rem;">Output</h4>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                        Lista semanal: 5-10 sinais priorizados por volume de busca + oportunidade Bom Ar.
+                    </p>
+                    
+                    <table style="font-size: 0.85rem;">
+                        <thead>
+                            <tr>
+                                <th>Priorização</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Alto volume + Bom Ar sem resposta</td>
+                                <td><strong style="color: var(--bomar-green);">Oportunidade máxima</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Médio volume + Bom Ar responde melhor</td>
+                                <td><strong style="color: var(--bomar-green);">Oportunidade</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Baixo volume + muito nicho</td>
+                                <td>Descarta</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p style="font-size: 0.85rem; margin-top: 1.5rem; color: #666;">
+                        <strong>Aprendizado da frente Responding:</strong> O time de Responding já vem trazendo ótimos insights sobre dúvidas recorrentes que alimentam o Listening semanalmente.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: TikTok Creative Center <a href="https://ads.tiktok.com/business/creativecenter" target="_blank">https://ads.tiktok.com/business/creativecenter</a> | Google Trends <a href="https://trends.google.com.br/trends" target="_blank">https://trends.google.com.br/trends</a> | Análise Competitiva Coala/Glade (Pesquisas 1-4) | Feedback time Responding Bom Ar</div>
+            
+            <div class="slide-num">09</div>
+        </div>
+
+        <!-- SLIDE 10: FLYWHEEL VISUAL -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <div class="flywheel-container">
+                <div class="flywheel-header">
+                    <h3>Camada 2: Do Always-On Linear ao Content Flywheel</h3>
+                    <p class="flywheel-subtitle">
+                        Em vez de criar posts isolados o tempo todo, concentramos energia em um conteúdo âncora capaz de gerar desdobramentos, aprendizado e tração ao longo do mês.
+                    </p>
+                </div>
+
+                <div class="flywheel-comparison">
+                    <div class="model-box">
+                        <div class="model-title">Modelo Linear</div>
+                        <div class="linear-posts">
+                            <div class="post-card">Post 1</div>
+                            <div class="post-card">Post 2</div>
+                            <div class="post-card">Post 3</div>
+                            <div class="post-card">Post 4</div>
+                        </div>
+                        <p style="font-size: 0.88rem; color: #666; text-align: center; margin-bottom: 1rem;">
+                            Cada entrega exige um novo esforço completo<br>e gera valor por tempo limitado.
+                        </p>
+                        <div class="model-footer">
+                            <strong>Múltiplos esforços separados</strong>
+                        </div>
+                    </div>
+
+                    <div class="arrow-box">
+                        <div class="arrow-large">→</div>
+                        <div class="arrow-text">Mudança<br>de lógica</div>
+                    </div>
+
+                    <div class="model-box">
+                        <div class="model-title">Content Flywheel</div>
+                        <div class="flywheel-cycle">
+                            <svg class="cycle-svg" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bomar-lime)" stroke-width="0.5" opacity="0.3"/>
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="var(--bomar-light)" stroke-width="0.5" opacity="0.3"/>
+                                <circle cx="50" cy="50" r="25" fill="none" stroke="var(--bomar-green)" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                            
+                            <div class="cycle-step step-1">1. Conteúdo Âncora</div>
+                            <div class="cycle-step step-2">2. Fragmentação<br>Estratégica</div>
+                            <div class="cycle-step step-3">3. Distribuição<br>Contínua</div>
+                            <div class="cycle-step step-4">4. Interação<br>e Sinais</div>
+                            <div class="cycle-step step-5">5. Novo<br>Aprendizado</div>
+                            
+                            <div class="cycle-center">
+                                1 esforço inicial<br>↓<br>múltiplos desdobramentos<br>↓<br>mais tração no tempo
+                            </div>
+                        </div>
+                        <div class="model-footer" style="margin-top: 1rem;">
+                            <strong>1 âncora = múltiplos fragmentos<br>+ inteligência próximo ciclo</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flywheel-footer">
+                    Menos esforço pulverizado | Mais potência por ciclo
+                </div>
+            </div>
+
+            <div class="fonte">Conceito: Content Flywheel adaptado de HubSpot Marketing Methodology | Jim Collins - "Good to Great" (Flywheel Effect)</div>
+            
+            <div class="slide-num">10</div>
+        </div>
+
+        <!-- SLIDE 11: 5 EDITORIAS FLYWHEEL -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                As 5 Editorias do Flywheel
+            </h2>
+            <p style="text-align: center; font-size: 1.05rem; color: #666; margin-bottom: 2.5rem; max-width: 900px;">
+                Processos operacionais que a dupla executa mensalmente
+            </p>
+
+            <div style="max-width: 1300px; width: 100%;">
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem;">
+                    <div style="background: var(--bomar-light); color: white; padding: 2rem 1.5rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">1️⃣</div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: white;">CONTEÚDO<br>ÂNCORA</h4>
+                        <p style="font-size: 0.75rem; opacity: 0.9; line-height: 1.4;">
+                            Produção densa mensal de alto valor
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bomar-green); color: white; padding: 2rem 1.5rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">2️⃣</div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: white;">FRAGMENTAÇÃO<br>ESTRATÉGICA</h4>
+                        <p style="font-size: 0.75rem; opacity: 0.9; line-height: 1.4;">
+                            Atomização em múltiplos formatos
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bomar-dark); color: white; padding: 2rem 1.5rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">3️⃣</div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: white;">DISTRIBUIÇÃO<br>CONTÍNUA</h4>
+                        <p style="font-size: 0.75rem; opacity: 0.9; line-height: 1.4;">
+                            Cada fragmento por pilar específico
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bomar-green); color: white; padding: 2rem 1.5rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">4️⃣</div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: white;">INTERAÇÃO<br>E SINAIS</h4>
+                        <p style="font-size: 0.75rem; opacity: 0.9; line-height: 1.4;">
+                            Comentários revelam novos sinais
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bomar-light); color: white; padding: 2rem 1.5rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">5️⃣</div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: white;">NOVO<br>APRENDIZADO</h4>
+                        <p style="font-size: 0.75rem; opacity: 0.9; line-height: 1.4;">
+                            Sinais alimentam próxima âncora
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2.5rem; border-radius: 14px; margin-top: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                    <h4 style="color: var(--bomar-dark); margin-bottom: 1.5rem; font-size: 1.2rem;">Tipos de Âncora Viáveis:</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: var(--bomar-beige); border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.8rem;">🎤</div>
+                            <strong style="color: var(--bomar-dark); font-size: 0.9rem;">Tipo 1</strong><br>
+                            <span style="font-size: 0.8rem; color: #666;">Influenciador<br>Especialista</span>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: var(--bomar-beige); border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.8rem;">👥</div>
+                            <strong style="color: var(--bomar-dark); font-size: 0.9rem;">Tipo 2</strong><br>
+                            <span style="font-size: 0.8rem; color: #666;">UGC<br>Compilation</span>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: var(--bomar-beige); border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.8rem;">📱</div>
+                            <strong style="color: var(--bomar-dark); font-size: 0.9rem;">Tipo 3</strong><br>
+                            <span style="font-size: 0.8rem; color: #666;">Produção<br>Dupla</span>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: var(--bomar-beige); border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.8rem;">🤖</div>
+                            <strong style="color: var(--bomar-dark); font-size: 0.9rem;">Tipo 4</strong><br>
+                            <span style="font-size: 0.8rem; color: #666;">IA<br>Co-criadora</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Metodologia Listening Engine - Adaptação de práticas Unilever/Itaú (transcrição TP) | Google Sheets | TikTok <a href="https://www.tiktok.com" target="_blank">https://www.tiktok.com</a> | YouTube <a href="https://www.youtube.com" target="_blank">https://www.youtube.com</a></div>
+            
+            <div class="slide-num">11</div>
+        </div>
+
+        <!-- SLIDE 12: PILARES ESTRATÉGICOS -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 1.5rem; text-align: center; font-weight: 800;">
+                Camada 3: Pilares Estratégicos de Comunicação
+            </h2>
+            <p style="text-align: center; font-size: 1.05rem; color: #666; margin-bottom: 2.5rem;">
+                CORE / BOLD / ALWAYS-ON
+            </p>
+            
+            <div style="max-width: 1400px; width: 100%;">
+                <div class="pilar-card">
+                    <div class="pilar-header">
+                        <div class="pilar-percent">60%</div>
+                        <div>
+                            <div class="pilar-name">PILAR CORE</div>
+                            <div class="pilar-subtitle">Bom Ar como especialista em fragrâncias</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.95rem; line-height: 1.7; color: #555;">
+                        <strong style="color: var(--bomar-dark);">Objetivo:</strong> Posicionar Bom Ar como a voz que ensina sobre fragrâncias.
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">Conteúdo:</strong> Educação técnica (óleos essenciais, durabilidade, composição), Guias práticos (qual fragrância para qual cômodo), Storytelling de expertise (bastidores criação, fornecedores, ingredientes).
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">KPI:</strong> Ranking top 3 em 15 queries educativas | Share of Voice educação 35-40%
+                    </div>
+                </div>
+
+                <div class="pilar-card">
+                    <div class="pilar-header">
+                        <div class="pilar-percent">10%</div>
+                        <div>
+                            <div class="pilar-name">PILAR BOLD</div>
+                            <div class="pilar-subtitle">Aproveitar momentos culturais e datas</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.95rem; line-height: 1.7; color: #555;">
+                        <strong style="color: var(--bomar-dark);">Objetivo:</strong> Mostrar que Bom Ar é marca atual, conectada com cultura.
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">Conteúdo:</strong> Datas estratégicas (Dia Mães, Copa, Namorados), Trends culturais (adaptação rápida), Real-time (BBB, eventos inesperados).
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">KPI:</strong> Alcance orgânico aumenta 3-5x (efeito halo) | Sentiment "marca atual" 25%
+                    </div>
+                </div>
+
+                <div class="pilar-card">
+                    <div class="pilar-header">
+                        <div class="pilar-percent">30%</div>
+                        <div>
+                            <div class="pilar-name">PILAR ALWAYS-ON</div>
+                            <div class="pilar-subtitle">Prova social e conteúdo perene</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.95rem; line-height: 1.7; color: #555;">
+                        <strong style="color: var(--bomar-dark);">Objetivo:</strong> Construir massa crítica de validação social através de clientes reais.
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">Conteúdo:</strong> UGC repost, Testemunhos clientes, Behind the scenes, Dia a dia da marca, FAQ e serviço.
+                        <br><br>
+                        <strong style="color: var(--bomar-dark);">KPI:</strong> 50-80 UGC/mês | Conversão 2% → 5,6%
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="max-width: 1400px;">
+                <div class="info-box-title">Por que 60/30/10</div>
+                <div class="info-box-content">
+                    Gap ranking busca (35-50pp) é onde sangramos mais = 60% CORE. Gap prova social (20x volume) é recuperável com incentivo = 30% ALWAYS-ON. Gap relevância cultural precisa presença mínima para algoritmo = 10% BOLD suficiente.
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Análise Gap Bom Ar vs Coala (Pesquisas Competitivas 1-4) | Nomenclatura Pilares: Feedback Cliente V1 e Transcrição TP março 2026</div>
+            
+            <div class="slide-num">12</div>
+        </div>
+
+        <!-- SLIDE 13: SINAIS DEMANDA -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 1rem; text-align: center; font-weight: 800;">
+                Sinais de Demanda Prioritários Q2
+            </h2>
+            <p style="text-align: center; font-size: 1.05rem; color: #666; margin-bottom: 2rem;">
+                Por que esses 5 (não 50): cobrem 80% das buscas de alto volume + todas etapas da jornada
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; max-width: 1500px; width: 100%;">
+                <div class="signal-card s1">
+                    <div class="signal-icon">⭐</div>
+                    <div class="signal-title">"Cheiro de hotel/spa/rica"</div>
+                    <div class="signal-meta"><strong>Volume:</strong> Alto (150k+ posts)</div>
+                    <div style="font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 0.8rem;">
+                        Aspiração luxo acessível.<br><br>
+                        <strong>Responde:</strong> FT/JR perfumaria fina
+                    </div>
+                    <div class="signal-conv">Conv: 2-3%</div>
+                </div>
+
+                <div class="signal-card s2">
+                    <div class="signal-icon">🧠</div>
+                    <div class="signal-title">"Por que parei de sentir"</div>
+                    <div class="signal-meta"><strong>Volume:</strong> Médio recorrente</div>
+                    <div style="font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 0.8rem;">
+                        Acomodação olfativa.<br><br>
+                        <strong>Responde:</strong> Educação + Tripack
+                    </div>
+                    <div class="signal-conv">Conv: 1,5-2%</div>
+                </div>
+
+                <div class="signal-card s3">
+                    <div class="signal-icon">⚡</div>
+                    <div class="signal-title">"Vale a pena difusor elétrico"</div>
+                    <div class="signal-meta"><strong>Volume:</strong> Alto (0,5% penetração)</div>
+                    <div style="font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 0.8rem;">
+                        Consideração bloqueada.<br><br>
+                        <strong>Responde:</strong> Dados técnicos
+                    </div>
+                    <div class="signal-conv">Conv: 3-4%</div>
+                </div>
+
+                <div class="signal-card s4">
+                    <div class="signal-icon">🏠</div>
+                    <div class="signal-title">"Casa para receber Dia Mães"</div>
+                    <div class="signal-meta"><strong>Volume:</strong> Explosivo sazonal</div>
+                    <div style="font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 0.8rem;">
+                        Hospitalidade cultural.<br><br>
+                        <strong>Responde:</strong> Multi-cômodos
+                    </div>
+                    <div class="signal-conv">Conv: 4-5%</div>
+                </div>
+
+                <div class="signal-card s5">
+                    <div class="signal-icon">❓</div>
+                    <div class="signal-title">"Qual cheiro/fragrância usar"</div>
+                    <div class="signal-meta"><strong>Volume:</strong> Alto constante</div>
+                    <div style="font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 0.8rem;">
+                        Paralisia de escolha.<br><br>
+                        <strong>Responde:</strong> Guias práticos
+                    </div>
+                    <div class="signal-conv">Conv: 2-3%</div>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: TikTok Creative Center (volume hashtags) | Análise Comentários Coala/Glade | Google Trends <a href="https://trends.google.com.br/trends" target="_blank">https://trends.google.com.br/trends</a> | Pesquisa Cultural (Doc 11) - 60% compram para visitas | Briefing Bom Ar - 76% querem trocar fragrâncias, 0,5% penetração difusor | SciELO Brasil 2024 <a href="https://www.scielo.br" target="_blank">https://www.scielo.br</a> (acomodação olfativa) | Royal Society Chemistry 2023 <a href="https://www.rsc.org" target="_blank">https://www.rsc.org</a></div>
+            
+            <div class="slide-num">13</div>
+        </div>
+
+        <!-- SLIDE 14: TEMÁTICAS MENSAIS -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Temáticas Mensais Q2 (Amarração Completa)
+            </h2>
+
+            <div style="max-width: 1400px; width: 100%;">
+                <div class="content-box">
+                    <h3 style="background: linear-gradient(90deg, var(--bomar-lime), var(--bomar-light)); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">ABRIL: "Descoberta das Novas Fragrâncias"</h3>
+                    
+                    <p><strong>Protagonista:</strong> Floresta Tropical (aposta principal)<br>
+                    <strong>Narrativa:</strong> "Novas fragrâncias chegam. Conheça o que Bom Ar criou de exclusivo."</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR CORE</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>Influenciador: "Anatomia FT"</li>
+                                <li>Ingredientes amazônicos</li>
+                                <li>Exclusividade Brasil</li>
+                                <li>Guia: Quando usar FT</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR BOLD</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>01/abr: Dia Mentira (teaser)</li>
+                                <li>06/abr: Páscoa (receber)</li>
+                                <li>~13/abr: Final BBB (se couber)</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR ALWAYS-ON</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>UGC primeiros clientes FT</li>
+                                <li>Testemunhos "experimentei"</li>
+                                <li>FAQ lançamentos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3 style="background: linear-gradient(90deg, var(--bomar-light), var(--bomar-green)); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">MAIO: "Casa Pronta Para Receber"</h3>
+                    
+                    <p><strong>Protagonistas:</strong> Jardim de Rosas (sala) + Floresta Tropical (banheiro)<br>
+                    <strong>Narrativa:</strong> "Sua casa sempre pronta para receber quem você ama."</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR CORE</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>Guia: Preparar cada cômodo</li>
+                                <li>Por que fragrância diferente</li>
+                                <li>Intensidade para muitas pessoas</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR BOLD</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>26/abr-03/mai: Preparação</li>
+                                <li>10/mai: DIA DAS MÃES</li>
+                                <li>11-17/mai: Pós-data sustain</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR ALWAYS-ON</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>UGC casas preparadas</li>
+                                <li>"Sogra elogiou cheiro"</li>
+                                <li>Compilação mensal</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3 style="background: linear-gradient(90deg, var(--bomar-green), var(--bomar-dark)); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">JUNHO: "BRASIL CORE"</h3>
+                    
+                    <p><strong>Protagonista:</strong> Floresta Tropical (MÊS INTEIRO, não apenas dia 11)<br>
+                    <strong>Narrativa:</strong> "O cheiro que só o Brasil tem. Agora todo mundo vai conhecer."</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR CORE</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>Ingredientes Amazônia</li>
+                                <li>Exclusividade geográfica</li>
+                                <li>Sustentabilidade (se validar)</li>
+                                <li>Orgulho "só Brasil tem"</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR BOLD</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>05/jun: Meio Ambiente</li>
+                                <li>11/jun: Início Copa</li>
+                                <li>12/jun: Namorados "tire cheiro ex"</li>
+                                <li>21/jun: Inverno (contraste)</li>
+                            </ul>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px;">
+                            <h5 style="color: var(--bomar-green); margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 700;">PILAR ALWAYS-ON</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.6;">
+                                <li>UGC orgulho brasileiro</li>
+                                <li>"Produto nacional > importado"</li>
+                                <li>Compilação Brasil Core</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Calendário cultural Brasil 2026 | Transcrição TP - "Copa = mês inteiro Brasil Core, não post pontual" | Campanha Dia Namorados 2025 Bom Ar - Referência "cheiro do ex"</div>
+            
+            <div class="slide-num">14</div>
+        </div>
+
+        <!-- SLIDE 15: CALENDÁRIO Q2 COMPLETO - PARTE 1 ABRIL -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Calendário Completo Q2
+            </h2>
+
+            <div style="max-width: 1400px; width: 100%;">
+                <div class="month-section">
+                    <div class="month-title">🌱 ABRIL 2026</div>
+                    
+                    <div class="calendar-date" style="border-left-color: #e74c3c;">
+                        <div class="date-header">
+                            <div class="date-title">01/abr (ter) - Dia da Mentira</div>
+                            <div class="date-stars">⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Teaser lançamentos (forma lúdica/viral)<br>
+                            <strong>Fragrância:</strong> FT + JR (reveal após "mentira")<br>
+                            <strong>Pilar:</strong> BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #9b59b6;">
+                        <div class="date-header">
+                            <div class="date-title">06/abr (dom) - Páscoa</div>
+                            <div class="date-stars">⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Casa para receber almoço Páscoa<br>
+                            <strong>Fragrância:</strong> JR (sala), FT (banheiro)<br>
+                            <strong>Pilar:</strong> BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #f39c12;">
+                        <div class="date-header">
+                            <div class="date-title">~13/abr (seg) - Final BBB25</div>
+                            <div class="date-stars">⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Real-time cultural (se couber)<br>
+                            <strong>Fragrância:</strong> FT (brasilidade)<br>
+                            <strong>Pilar:</strong> BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: var(--bomar-light);">
+                        <div class="date-header">
+                            <div class="date-title">22/abr (qua) - Dia da Terra</div>
+                            <div class="date-stars">⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Sustentabilidade, óleos naturais<br>
+                            <strong>Fragrância:</strong> FT (Amazônia)<br>
+                            <strong>Pilar:</strong> CORE
+                        </div>
+                    </div>
+                </div>
+
+                <div class="month-section">
+                    <div class="month-title">🌸 MAIO 2026</div>
+                    
+                    <div class="calendar-date" style="border-left-color: #e74c3c;">
+                        <div class="date-header">
+                            <div class="date-title">03/mai (dom) - Início preparação Dia Mães</div>
+                            <div class="date-stars">⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Conteúdo preparação 2 semanas antes<br>
+                            <strong>Fragrância:</strong> JR + FT (multi-cômodos)<br>
+                            <strong>Pilar:</strong> BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #c0392b; background: rgba(192, 57, 43, 0.05);">
+                        <div class="date-header">
+                            <div class="date-title">10/mai (dom) - DIA DAS MÃES</div>
+                            <div class="date-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Casa para receber almoço família<br>
+                            <strong>Fragrância:</strong> JR (protagonista sala) + FT (banheiro)<br>
+                            <strong>Pilar:</strong> BOLD (intensificação máxima) + CORE + ALWAYS-ON
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Calendário Cultural Brasil 2026 | Pesquisa Cultural (Doc 11) - 60% compram para receber visitas | Transcrição TP - "Dia Mães não é presente, é receber"</div>
+            
+            <div class="slide-num">15</div>
+        </div>
+
+        <!-- SLIDE 16: CALENDÁRIO Q2 - JUNHO -->
+        <div class="slide" style="background: white;">
+            <div style="max-width: 1400px; width: 100%;">
+                <div class="month-section">
+                    <div class="month-title">🇧🇷 JUNHO 2026 - BRASIL CORE</div>
+                    
+                    <div class="calendar-date" style="border-left-color: #27ae60;">
+                        <div class="date-header">
+                            <div class="date-title">05/jun (sex) - Dia Mundial Meio Ambiente</div>
+                            <div class="date-stars">⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Sustentabilidade, ingredientes Amazônia, óleos naturais<br>
+                            <strong>Fragrância:</strong> FT (narrativa ambiental)<br>
+                            <strong>Pilar:</strong> CORE + BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #16a085; background: rgba(22, 160, 133, 0.05);">
+                        <div class="date-header">
+                            <div class="date-title">11/jun (qui) - INÍCIO COPA DO MUNDO 2026</div>
+                            <div class="date-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Brasil Core (MÊS INTEIRO desde 01/jun), orgulho nacional, FT exclusiva<br>
+                            <strong>Fragrância:</strong> FT (protagonista absoluto junho)<br>
+                            <strong>Pilar:</strong> BOLD (atravessa CORE e ALWAYS-ON também)<br>
+                            <strong>Narrativa:</strong> "Quando Brasil joga, celebre com cheiro que só a gente tem"
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #e91e63;">
+                        <div class="date-header">
+                            <div class="date-title">12/jun (sex) - Dia dos Namorados</div>
+                            <div class="date-stars">⭐⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Referência campanha 2025 "Tire cheiro do ex" (renovação, frescor)<br>
+                            <strong>Fragrância:</strong> FT (renovar ambiente, começar novo ciclo)<br>
+                            <strong>Pilar:</strong> BOLD
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #3498db;">
+                        <div class="date-header">
+                            <div class="date-title">21/jun (dom) - Início do Inverno</div>
+                            <div class="date-stars">⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Mudança sazonal, fragrâncias quentes vs frescas<br>
+                            <strong>Fragrância:</strong> FT (contraste - frescor no inverno)<br>
+                            <strong>Pilar:</strong> CORE (educação sazonal)
+                        </div>
+                    </div>
+
+                    <div class="calendar-date" style="border-left-color: #f39c12;">
+                        <div class="date-header">
+                            <div class="date-title">24/jun (qua) - São João</div>
+                            <div class="date-stars">⭐⭐</div>
+                        </div>
+                        <div class="date-details">
+                            <strong>Fit:</strong> Regional Nordeste (se campanha NENO continua)<br>
+                            <strong>Fragrância:</strong> FT (brasilidade)<br>
+                            <strong>Pilar:</strong> BOLD (regional)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="max-width: 1400px;">
+                <div class="info-box-title">Priorização Executiva</div>
+                <div class="info-box-content" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                    <div>
+                        <strong style="color: var(--bomar-lime);">CRÍTICAS (Obrigatórias):</strong><br>
+                        Dia das Mães, Copa, Namorados
+                    </div>
+                    <div>
+                        <strong style="color: var(--bomar-lime);">GRANDES (Recomendadas):</strong><br>
+                        Dia Mentira, Páscoa, Meio Ambiente
+                    </div>
+                    <div>
+                        <strong style="color: var(--bomar-lime);">MÉDIAS/PEQUENAS:</strong><br>
+                        BBB, Inverno, São João (oportunistas)
+                    </div>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Calendário Oficial Brasil 2026 | Copa do Mundo 2026 (11 junho - USA/Canadá/México) - FIFA | Campanha Dia Namorados 2025 Bom Ar - Referência interna | Briefing Campanha NENO (Norte/Nordeste) - dados internos</div>
+            
+            <div class="slide-num">16</div>
+        </div>
+
+        <!-- SLIDE 17: COMO LANÇAMENTOS ATRAVESSAM -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Como Lançamentos Atravessam Cada Mês
+            </h2>
+
+            <table style="max-width: 1200px;">
+                <thead>
+                    <tr>
+                        <th>Fragrância</th>
+                        <th>Abril</th>
+                        <th>Maio</th>
+                        <th>Junho</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Floresta Tropical</strong></td>
+                        <td style="background: rgba(124, 179, 66, 0.15); font-weight: 600;">
+                            🌟🌟🌟 PROTAGONISTA<br>
+                            <span style="font-size: 0.85rem; color: #666;">Lançamento + educação + descoberta</span>
+                        </td>
+                        <td style="background: rgba(124, 179, 66, 0.08);">
+                            🌟🌟 SUPORTE<br>
+                            <span style="font-size: 0.85rem; color: #666;">Banheiros para receber</span>
+                        </td>
+                        <td style="background: rgba(124, 179, 66, 0.25); font-weight: 600;">
+                            🌟🌟🌟🌟🌟 PROTAGONISTA<br>
+                            <span style="font-size: 0.85rem; color: #666;">Brasil Core Copa inteira</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jardim de Rosas</strong></td>
+                        <td style="background: rgba(217, 136, 128, 0.08);">
+                            🌟🌟 SUPORTE<br>
+                            <span style="font-size: 0.85rem; color: #666;">Expansão nacional</span>
+                        </td>
+                        <td style="background: rgba(217, 136, 128, 0.15); font-weight: 600;">
+                            🌟🌟🌟 PROTAGONISTA<br>
+                            <span style="font-size: 0.85rem; color: #666;">Dia Mães elegância</span>
+                        </td>
+                        <td style="background: rgba(217, 136, 128, 0.05);">
+                            🌟 SUPORTE<br>
+                            <span style="font-size: 0.85rem; color: #666;">Namorados romance</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tripack Lavanda</strong></td>
+                        <td style="color: #999;">
+                            — Não lançado
+                        </td>
+                        <td style="background: rgba(155, 89, 182, 0.1); font-weight: 600;">
+                            🌟🌟 LANÇAMENTO<br>
+                            <span style="font-size: 0.85rem; color: #666;">Educação rotação</span>
+                        </td>
+                        <td style="background: rgba(155, 89, 182, 0.05);">
+                            🌟🌟 SUPORTE<br>
+                            <span style="font-size: 0.85rem; color: #666;">Variedade, ciência</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="background: var(--bomar-dark); color: white; padding: 2rem; border-radius: 14px; margin-top: 2rem; max-width: 1200px; text-align: center;">
+                <p style="font-size: 1.15rem; line-height: 1.6;">
+                    <strong style="color: var(--bomar-lime);">Abril</strong> = Descoberta FT<br>
+                    <strong style="color: var(--bomar-lime);">Maio</strong> = Elegância JR + Frescor FT<br>
+                    <strong style="color: var(--bomar-lime);">Junho</strong> = Brasilidade FT Absoluta
+                </p>
+            </div>
+
+            <div class="fonte">Fonte: Briefing Lançamentos Bom Ar Q2 2026 | Análise Cultural - Timing sazonal | Transcrição TP - "FT é a aposta, JR já roda no Sul"</div>
+            
+            <div class="slide-num">17</div>
+        </div>
+
+        <!-- SLIDE 18: PETER PAIVA -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Execução Detalhada: Influenciador Especialista × FT
+            </h2>
+            
+            <div class="influencer-card">
+                <div class="influencer-header">
+                    <div class="influencer-info">
+                        <h4>Proposta: Peter Paiva</h4>
+                        <p style="font-size: 1rem; color: #666; margin-bottom: 1.5rem; line-height: 1.6;">
+                            Maior autoridade em fragrâncias e identidade olfativa do Brasil
+                        </p>
+                        
+                        <div class="influencer-reach">
+                            <div class="reach-item">📸 <span class="reach-number">+1M</span> Instagram</div>
+                            <div class="reach-item">📘 <span class="reach-number">+850k</span> Facebook</div>
+                            <div class="reach-item">📺 <span class="reach-number">+530k</span> YouTube</div>
+                            <div class="reach-item">🎵 <span class="reach-number">+368k</span> TikTok</div>
+                        </div>
+                    </div>
+                    
+                    <div class="influencer-stats">
+                        <div class="total-reach">+2,7M</div>
+                        <div class="reach-label">Alcance consolidado</div>
+                    </div>
+                </div>
+                
+                <div class="influencer-details">
+                    <div class="detail-section">
+                        <h5>Audiência</h5>
+                        <p>85%+ feminino, 25-55 anos. Empreendedoras, artesãs, entusiastas DIY, interessadas em decoração, organização, perfumaria, autocuidado.</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h5>Expertise</h5>
+                        <p>Identidade Olfativa, Saboaria Criativa, Velas e Difusores Aromáticos (autoridade nacional reconhecida).</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid rgba(0,0,0,0.06);">
+                    <h5 style="font-size: 0.85rem; text-transform: uppercase; color: var(--bomar-green); margin-bottom: 1rem; font-weight: 700;">FIT BOM AR: ALTÍSSIMO/ESTRATÉGICO</h5>
+                    <div class="fit-badges">
+                        <span class="badge">Eleva percepção "experiência sensorial"</span>
+                        <span class="badge">Valida tecnicamente óleos essenciais</span>
+                        <span class="badge">Educa sobre uso do portfólio</span>
+                        <span class="badge">Ponte massa × sofisticação</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 2rem;">
+                <h4>Conceito: "Anatomia de uma Fragrância Brasileira"</h4>
+                <p>O influenciador especialista tenta "recriar" Floresta Tropical usando as próprias essências. Mostra a complexidade, revela camadas (notas topo/coração/base), explica por que a combinação específica de Bom Ar é difícil de replicar.</p>
+                
+                <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem;">
+                    <strong style="color: var(--bomar-dark);">Narrativa:</strong><br>
+                    <span style="font-size: 0.9rem; font-style: italic; color: #666;">
+                    "Vou tentar copiar Floresta Tropical da Bom Ar. Vamos ver se consigo... [Processo: cheira, analisa, testa essências, combina] ...Isso aqui tem bambu, vetiver... Nossa, é MUITO mais complexo que parece. Quem desenvolveu isso sabia o que estava a fazer."
+                    </span>
+                </div>
+
+                <p style="margin-top: 1.5rem;"><strong>Por que funciona:</strong> Mostra expertise sem ser autopromocional | Educativo E entretenimento | Valoriza produto | Especialista validando (não marca se gabando)</p>
+            </div>
+
+            <div class="fonte">Fontes: Peter Paiva Instagram <a href="https://www.instagram.com/peterpaiva" target="_blank">https://www.instagram.com/peterpaiva</a> | YouTube <a href="https://www.youtube.com/@peterpaiva" target="_blank">https://www.youtube.com/@peterpaiva</a> | TikTok <a href="https://www.tiktok.com/@peterpaiva" target="_blank">https://www.tiktok.com/@peterpaiva</a> | Facebook <a href="https://www.facebook.com/peterpaiva" target="_blank">https://www.facebook.com/peterpaiva</a> | Pinterest <a href="https://www.pinterest.com/peterpaiva" target="_blank">https://www.pinterest.com/peterpaiva</a> | Transcrição TP - "Time amou ideia Peter copiar fragrância"</div>
+            
+            <div class="slide-num">18</div>
+        </div>
+
+        <!-- SLIDE 19: ATOMIZAÇÃO PETER -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2rem; text-align: center; font-weight: 800;">
+                Atomização: 1 Episódio → Múltiplos Fragmentos
+            </h2>
+
+            <div style="max-width: 1300px; width: 100%;">
+                <div class="content-box">
+                    <h4>Âncora Flywheel Abril:</h4>
+                    <p>Episódio "Anatomia de uma Fragrância Brasileira: Floresta Tropical" - 12min</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+                        <div>
+                            <h5 style="color: var(--bomar-green); margin-bottom: 1rem; font-size: 0.95rem; font-weight: 700;">Reels/TikToks (formato curto)</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.7; color: #555;">
+                                <li>"O que faz FT ser diferente?" (responde sinal)</li>
+                                <li>"Tentei copiar fragrância Bom Ar" (entertainment)</li>
+                                <li>"Óleos essenciais DE VERDADE" (educação)</li>
+                                <li>"Notas topo/coração/base" (técnico acessível)</li>
+                                <li>"Por que algumas duram 90 dias?" (diferencial)</li>
+                                <li>"Ingredientes Amazônia" (brasilidade)</li>
+                                <li>"Como escolher para banheiro" (prático)</li>
+                                <li>"Vale a pena difusor elétrico?" (técnico)</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h5 style="color: var(--bomar-green); margin-bottom: 1rem; font-size: 0.95rem; font-weight: 700;">Carrosséis Infográficos</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.7; color: #555;">
+                                <li>Anatomia visual FT (pirâmide olfativa)</li>
+                                <li>Processo criação fragrância (steps)</li>
+                                <li>Óleos essenciais vs sintéticos (comparativo)</li>
+                                <li>Guia fragrâncias por ambiente (matriz)</li>
+                                <li>Behind perfumistas (storytelling)</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h5 style="color: var(--bomar-green); margin-bottom: 1rem; font-size: 0.95rem; font-weight: 700;">Outros Formatos</h5>
+                            <ul style="font-size: 0.85rem; line-height: 1.7; color: #555;">
+                                <li>Stories: Quotes + behind gravação</li>
+                                <li>Threads: "Por que FT só existe Brasil"</li>
+                                <li>Artigo blog: Transcrição completa SEO</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h4>Distribuição por Pilar:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem;">
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: var(--bomar-green); margin-bottom: 0.5rem;">60%</div>
+                            <div style="font-size: 0.85rem; color: #666;">CORE<br>Fragmentos educativos</div>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: var(--bomar-green); margin-bottom: 0.5rem;">30%</div>
+                            <div style="font-size: 0.85rem; color: #666;">ALWAYS-ON<br>Autoridade especialista</div>
+                        </div>
+                        <div style="background: var(--bomar-beige); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: var(--bomar-green); margin-bottom: 0.5rem;">10%</div>
+                            <div style="font-size: 0.85rem; color: #666;">BOLD<br>Trends do momento</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: var(--bomar-dark); color: white; padding: 2rem; border-radius: 14px; margin-top: 2rem; text-align: center;">
+                    <p style="font-size: 1.2rem; font-weight: 700;">
+                        Interação → Novos Sinais → Alimenta Próxima Âncora → Ciclo Fecha
+                    </p>
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Metodologia Content Flywheel | Transcrição TP março 2026 - "Peter fazendo alquimia de recriar fragrância mostra complexidade"</div>
+            
+            <div class="slide-num">19</div>
+        </div>
+
+        <!-- SLIDE 20: COMPETITIVO -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2.5rem; text-align: center; font-weight: 800;">
+                Vantagem Competitiva versus Coala
+            </h2>
+            
+            <table style="max-width: 1200px;">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th style="background: var(--coral); width: 35%;">Coala</th>
+                        <th style="background: var(--bomar-light); width: 35%;">Bom Ar (Q2)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Modelo</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Viralização acidental<br>UGC espontâneo sem sistema</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600;">Sistema responsivo<br>Flywheel estruturado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forças</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Autenticidade<br>TikTok Shop ativo<br>Preço agressivo</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600;">Autenticidade<br>TikTok Shop (abril)<br>+ Story perfumaria fina<br>+ Autoridade educativa<br>+ Flywheel eficiente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Produto</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Mediano<br>45 dias duração<br>Sem óleos essenciais</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600;">Superior<br>90 dias duração<br>Óleos essenciais reais<br>Composição sofisticada</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Autoridade</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Zero<br>(marca B oportunista)</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600;">Influenciador especialista<br>+2,7M alcance<br>Expertise décadas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exclusividade</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Nenhuma<br>(replicável)</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600;">Geográfica<br>(FT só Brasil - Amazônia)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sustentabilidade</strong></td>
+                        <td style="background: rgba(255, 107, 107, 0.05);">Viral acidental<br>(pode perder)</td>
+                        <td style="background: rgba(124, 179, 66, 0.05); font-weight: 600; font-size: 1.05rem;">Máquina de relevância<br>estruturada perpétua</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="fonte">Fontes: Análise Competitiva Coala (Pesquisas 1-4) | Especificações técnicas produtos - Briefing Bom Ar | Dados Peter Paiva - Perfis oficiais redes sociais</div>
+            
+            <div class="slide-num">20</div>
+        </div>
+
+        <!-- SLIDE 21: MÉTRICAS -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 1.5rem; text-align: center; font-weight: 800;">
+                Métricas do Sistema Always-On
+            </h2>
+            <p style="text-align: center; font-size: 1.05rem; color: #666; margin-bottom: 2.5rem;">
+                Não medimos impressões. Medimos relevância e conversão.
+            </p>
+            
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-icon">🔍</div>
+                    <div class="metric-label">Ranking de Busca</div>
+                    <div class="metric-value">15/20</div>
+                    <div class="metric-desc">Queries top 3<br>(atual: 3-5)</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">📊</div>
+                    <div class="metric-label">Share of Voice</div>
+                    <div class="metric-value">40%</div>
+                    <div class="metric-desc">Respostas educativas<br>(atual: ~10%)</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">📦</div>
+                    <div class="metric-label">Densidade</div>
+                    <div class="metric-value">5-8</div>
+                    <div class="metric-desc">Respostas/sinal<br>(atual: 0-1)</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-label">Velocidade</div>
+                    <div class="metric-value">&lt;48h</div>
+                    <div class="metric-desc">Detecção → resposta<br>oportunidades</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-label">Conversão/Sinal</div>
+                    <div class="metric-value">2-3%</div>
+                    <div class="metric-desc">Média vendas<br>por busca capturada</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">💭</div>
+                    <div class="metric-label">Sentiment Especialista</div>
+                    <div class="metric-value">40%</div>
+                    <div class="metric-desc">Menções "expertise"<br>(atual: ~15%)</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">📢</div>
+                    <div class="metric-label">Awareness FT</div>
+                    <div class="metric-value">30%</div>
+                    <div class="metric-desc">Target primário<br>até junho</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">🧪</div>
+                    <div class="metric-label">Trial FT</div>
+                    <div class="metric-value">8%</div>
+                    <div class="metric-desc">Experimentação<br>até junho</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-label">UGC Orgânico</div>
+                    <div class="metric-value">50-80/mês</div>
+                    <div class="metric-desc">Mensal junho<br>(atual: 10/mês)</div>
+                </div>
+            </div>
+
+            <div class="fonte">Fontes: Benchmarks conversão - Spiegel Research Center <a href="https://spiegel.medill.northwestern.edu" target="_blank">https://spiegel.medill.northwestern.edu</a> | Metodologia Sentiment Analysis | Metas definidas: Briefing Bom Ar Q2 + análise gap competitivo</div>
+            
+            <div class="slide-num">21</div>
+        </div>
+
+        <!-- SLIDE 22: ROADMAP -->
+        <div class="slide" style="background: white;">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2.5rem; text-align: center; font-weight: 800;">
+                Roadmap Q2 (Como o Sistema Evolui)
+            </h2>
+            
+            <div class="timeline-grid">
+                <div class="timeline-box">
+                    <div class="timeline-month">ABRIL</div>
+                    <p style="font-size: 0.9rem; color: var(--bomar-green); font-weight: 700; margin-bottom: 1.2rem;">Setup + Lançamento FT</p>
+                    <ul class="timeline-items">
+                        <li>Ativação TikTok Shop</li>
+                        <li>Flywheel 1: Especialista × FT atomizado</li>
+                        <li>15 buscas principais mapeadas</li>
+                        <li>Nano seeding (primeiros 20)</li>
+                        <li>Dia Mentira + Páscoa + BBB</li>
+                        <li>Tema: Descoberta FT</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-box">
+                    <div class="timeline-month">MAIO</div>
+                    <p style="font-size: 0.9rem; color: var(--bomar-green); font-weight: 700; margin-bottom: 1.2rem;">Dia das Mães (Sistema Mantém)</p>
+                    <ul class="timeline-items">
+                        <li>Sistema base mantém</li>
+                        <li>Tema atravessa pilares</li>
+                        <li>Intensificação 2 sem pré-data</li>
+                        <li>Flywheel 2: UGC Compilation</li>
+                        <li>Lançamento Tripack pós-data</li>
+                        <li>Tema: Casa para receber</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-box">
+                    <div class="timeline-month">JUNHO</div>
+                    <p style="font-size: 0.9rem; color: var(--bomar-green); font-weight: 700; margin-bottom: 1.2rem;">Brasil Core (Copa)</p>
+                    <ul class="timeline-items">
+                        <li>Tema mês inteiro (desde 01/jun)</li>
+                        <li>FT protagonista cultural</li>
+                        <li>Flywheel 3: Dupla (Brasil Core)</li>
+                        <li>Copa + Namorados + Meio Ambiente</li>
+                        <li>Análise: Quais sinais converteram</li>
+                        <li>Prepara Q3 com aprendizados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fonte">Fonte: Roadmap construído a partir de Calendário Q2, Lançamentos Briefing Bom Ar, Temáticas Mensais definidas</div>
+            
+            <div class="slide-num">22</div>
+        </div>
+
+        <!-- SLIDE 23: INVESTIMENTO -->
+        <div class="slide" style="background: var(--bomar-beige);">
+            <h2 style="font-size: 2.5rem; color: var(--bomar-dark); margin-bottom: 2.5rem; text-align: center; font-weight: 800;">
+                Investimento Q2
+            </h2>
+            
+            <table style="max-width: 1000px;">
+                <thead>
+                    <tr>
+                        <th style="width: 60%;">Componente</th>
+                        <th style="width: 40%; text-align: right;">Budget</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Flywheel (Produção âncoras mensais)</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 60k</td>
+                    </tr>
+                    <tr>
+                        <td>Atomização + Motion Design</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 180k</td>
+                    </tr>
+                    <tr>
+                        <td>Mídia (amplificar conteúdo ranqueado)</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 1,2M</td>
+                    </tr>
+                    <tr>
+                        <td>Influencers (nano + especialista)</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 250k</td>
+                    </tr>
+                    <tr>
+                        <td>TikTok Shop (setup + operação trimestral)</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 150k</td>
+                    </tr>
+                    <tr>
+                        <td>Retail Media (captura digital → físico)</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 400k</td>
+                    </tr>
+                    <tr>
+                        <td>Projeto Especial</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 500k</td>
+                    </tr>
+                    <tr>
+                        <td>Contingência Operacional</td>
+                        <td style="text-align: right; font-weight: 700;">R$ 200k</td>
+                    </tr>
+                    <tr style="background: var(--bomar-dark); color: white;">
+                        <td style="font-size: 1.15rem;"><strong>TOTAL</strong></td>
+                        <td style="text-align: right; font-size: 1.4rem; font-weight: 900;">R$ 2,94M</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="text-align: center; margin-top: 2rem; font-size: 0.95rem; color: #666;">
+                Dentro do budget aprovado de R$ 3,3 milhões
+            </p>
+
+            <div class="fonte">Fonte: Briefing Bom Ar Q2 2026 - Budget aprovado R$ 3,3M</div>
+            
+            <div class="slide-num">23</div>
+        </div>
+
+        <!-- SLIDE 24: RESULTADO -->
+        <div class="slide" style="background: linear-gradient(135deg, var(--bomar-dark), #0a2f26); color: white;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 3rem; text-align: center; font-weight: 800;">
+                Resultado Esperado
+            </h2>
+            
+            <div class="results-grid">
+                <div class="result-box">
+                    <div class="result-title" style="color: var(--bomar-green);">Sistema Captura Demanda</div>
+                    <div class="result-number">1.200-2.400</div>
+                    <div class="result-desc">
+                        Vendas diretas Q2<br>
+                        15-20 buscas capturadas<br>
+                        Conversão 1,5-2%
+                    </div>
+                    <div class="result-impact">+8-10bps</div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-title" style="color: var(--bomar-green);">Sistema Constrói Confiança</div>
+                    <div class="result-number">800-1.200</div>
+                    <div class="result-desc">
+                        Vendas incrementais Q2<br>
+                        100+ UGC acumulados<br>
+                        Conversão 2% → 5,6%
+                    </div>
+                    <div class="result-impact">+2-3bps</div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-title" style="color: var(--bomar-green);">Sistema Amplifica Alcance</div>
+                    <div class="result-number">400-600</div>
+                    <div class="result-desc">
+                        Conversão incremental Q2<br>
+                        Viral multiplica 3-5x<br>
+                        Alcance amplificado
+                    </div>
+                    <div class="result-impact">+1-2bps</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3.5rem; padding: 2.5rem; background: rgba(168, 217, 110, 0.15); border-radius: 16px; text-align: center; max-width: 1000px; border: 2px solid var(--bomar-lime);">
+                <div style="font-size: 1.2rem; margin-bottom: 1rem; opacity: 0.9;">Total vendas do sistema</div>
+                <div style="font-size: 4.5rem; font-weight: 900; color: var(--bomar-lime); margin-bottom: 1rem;">2.400-4.200</div>
+                <div style="font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.9;">vendas Q2</div>
+                <div style="font-size: 2.2rem; font-weight: 900; color: var(--bomar-lime);">
+                    Share impact: +11-15bps
+                </div>
+                <div style="font-size: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                    ✅ Atinge a meta: <strong style="color: var(--bomar-lime);">+12bps</strong>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center; font-size: 1.05rem; opacity: 0.8; max-width: 900px;">
+                Mais importante: Sistema continua funcionando em Q3, Q4 e 2027. Não é resultado pontual de campanha. É infraestrutura que melhora a cada ciclo.
+            </div>
+
+            <div class="fonte" style="color: rgba(255,255,255,0.5);">Fontes: Projeções baseadas em: Conversão média benchmarks e-commerce Brasil | Spiegel Research (efeito prova social) | Hootsuite 2025 (efeito viral em alcance) | Análise gap Bom Ar vs Coala</div>
+            
+            <div class="logo-bomar">BOM<br>AR</div>
+            <div class="logo-vestacy" style="color: rgba(255,255,255,0.5);">VESTACY</div>
+            <div class="slide-num" style="color: rgba(255,255,255,0.3);">24</div>
+        </div>
+
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const progress = document.getElementById('progress');
+        const navDots = document.getElementById('navDots');
+        const slides = document.querySelectorAll('.slide');
+        
+        container.addEventListener('scroll', () => {
+            const scrollTop = container.scrollTop;
+            const scrollHeight = container.scrollHeight - container.clientHeight;
+            const pct = (scrollTop / scrollHeight) * 100;
+            progress.style.width = pct + '%';
+        });
+
+        slides.forEach((slide, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            navDots.appendChild(dot);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const idx = Array.from(slides).indexOf(entry.target);
+                    document.querySelectorAll('.dot').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === idx);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+
+        document.addEventListener('keydown', (e) => {
+            const h = window.innerHeight;
+            
+            if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                container.scrollBy({ top: h, behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                container.scrollBy({ top: -h, behavior: 'smooth' });
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                container.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
